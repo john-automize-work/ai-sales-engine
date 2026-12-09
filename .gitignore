@@ -1,0 +1,24 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# data — never commit prospect or client data
+data/
+*.csv
+*.xlsx
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
