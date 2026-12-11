@@ -9,7 +9,10 @@ create table if not exists companies (
     name               text not null,
     status             text,                      -- e.g. 'active'
     sic_codes          text[] not null default '{}',
-    sector             text,                      -- our label: recruitment / food_wholesale / accountants / solicitors
+    sector             text,                      -- plain-English description from SIC codes, for call-brief context (not a filter)
+    accounts_type      text,                      -- Companies House last_accounts.type, e.g. 'micro-entity', 'small'
+    size_signal        text check (size_signal in ('micro','small','larger','unknown')),
+                                                  -- our best guess at size; confirmed on the call
     incorporated_on    date,
     address_line       text,
     locality           text,
@@ -32,7 +35,7 @@ create table if not exists companies (
 
 create index if not exists companies_postcode_idx on companies (postcode);
 create index if not exists companies_stage_idx    on companies (stage);
-create index if not exists companies_sector_idx   on companies (sector);
+create index if not exists companies_size_idx     on companies (size_signal);
 
 create table if not exists contacts (
     id          bigint generated always as identity primary key,
